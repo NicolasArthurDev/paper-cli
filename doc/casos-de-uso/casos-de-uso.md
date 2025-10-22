@@ -7,4 +7,4 @@
 
 ## Diagrama
 
-![diagrama](./diagrama-casos-uso.png)
+![diagrama](../diagramas/diagrama-casos-uso.png)
