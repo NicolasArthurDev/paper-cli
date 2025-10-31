@@ -1,42 +1,44 @@
-# Exemplo de Caso de Uso
+# Buscas
 
-Detalhamento do caso de uso de um usuário que buscará sobre os itens que podem ser pesquisados no sistema.
+Detalhamento do caso de uso de um usuário que realizará buscas de artigos, pesquisadores, editais e programas de graduação/pós-graduação utilizando linguagem natural na interface CLI.
 
 ## Caso de Uso: Usuário faz buscas
 
 **Ator primário**: Usuário <br>
-**Meta no contexto**: Permitir que o usuário realize buscas com um ou mais opções de comandos para especificar a pesquisa final. <br>
-**Pré-condições**: O usuário deve ter conexão com a internet e ter a versão do python igual ou superior a 3.12. <br>
+**Meta no contexto**: Permitir que o usuário realize buscas inteligentes de artigos, pesquisadores, editais e programas utilizando comandos simples e linguagem natural. <br>
+**Pré-condições**: O usuário deve ter conexão com a internet. E ter configurado sua chave de API de LLM. <br>
 **Pós-condições**: O resultado da busca é apresentado na saída do terminal que o usuário digitou o comando. <br>
 **Disparador**: O usuário utiliza o comando "**search** + comando + argumento". <br>
 
 ### Cenário:
 
-1. Usuário digita "**paper**" no terminal.
-1. Sistema apresenta a tela inicial com uma barra de comandos.
-1. Usuário digita o comando "**search**" + comando + "argumento da busca" (Exemplo: '**search paper "<u>machine learning</u>"**' para pesquisar artigos sobre machine learning, '**search person "Emerson Ribeiro de Mello"**' para autores de artigos, '**search event "Emerson Ribeiro de Mello"**' ou programas, "**search summary**" para resumos, etc.)
-1. Sistema apresentará uma saída de loading até carregar o resultado da busca.
-1. Sistema utiliza uma API ou a técnica automatizada web scraping para procurar os melhores documentos de acordo com os argumentos do usuário
-1. Sistema apresentará a saída formatada dentro do terminal.
-1. Fica a critério do usuário como prosseguir, detalhando, acessando ou conversando com a base de conhecimento via modelo em chat (LLM)
+1. Usuário inicia a aplicação digitando "**paper**" no terminal.
+2. Sistema apresenta a tela inicial com a interface CLI.
+3. Usuário digita o comando de busca usando linguagem natural (Exemplo: `search paper "machine learning"` para artigos, `search person "Emerson Ribeiro de Mello"` para pesquisadores, `search grant "FAPESC"` para editais, `**search program "PPGTIC"**` para programas).
+4. Sistema exibe indicador de loading enquanto processa a busca.
+5. Sistema recupera as informações de fontes confiáveis e processa os dados de forma inteligente e otimizada.
+6. Sistema retorna até 5 resultados mais relevantes formatados.
+7. Usuário pode navegar pelos resultados, visualizar detalhes ou iniciar conversa com a base de documentos.
 
 ### Exceções:
 
-**1a.** O usuário digita o comando errado: O sistema informa que o comando foi digitado errado e propõe correção do comando. <br>
-**3a.** O usuário digita o comando errado: O sistema informa que o comando foi digitado errado e propõe correção do comando. <br>
+**3a.** Comando digitado incorretamente: O sistema informa o erro e sugere correção do comando. <br>
+**5a.** Falha na conexão com internet: O sistema informa que não é possível realizar a busca e sugere verificar a conexão. <br>
+**5c.** Chave de API inválida: O sistema solicita que o usuário reconfigure sua chave de API. <br>
+**6a.** Nenhum resultado encontrado: O sistema informa que não há resultados e sugere refinar a busca. <br>
 
-### Casos Alternativos
+### Casos Alternativos:
 
-1. Usuário inicia fluxo de conversa com o modelo LLM.
-1. Usuário detalha busca.
-1. Usuário realiza mesmo cenário, rescrevendo o comando.
+**8a.** Usuário deseja conversar com a base de documentos: O usuário pode iniciar um chat para fazer perguntas sobre os resultados.
+
+**8b.** Usuário deseja refinar busca: O usuário pode executar nova busca com termos diferentes.
 
 ---
 
 **Prioridade**: Máxima. <br>
 **Quando disponível**: Primeira versão. <br>
 **Frequência de uso**: Várias vezes por dia. <br>
-**Canal com o ator**: Terminal. <br>
-**Atores secundários**: API, Agente LLM. <br>
-**Canais com atores secundários**: Terminal. <br>
-**Questões em aberto**: Não há. <br>
+**Canal com o ator**: Interface CLI. <br>
+**Atores secundários**: API de LLM, Sistema de Web Scraping, Fontes de dados acadêmicas. <br>
+**Canais com atores secundários**: API para LLM, Web Scraping para fontes acadêmicas. <br>
+**Questões em aberto**: Definição das fontes confiáveis específicas para cada tipo de busca. <br>
