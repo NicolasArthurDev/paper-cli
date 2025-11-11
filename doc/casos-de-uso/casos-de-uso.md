@@ -1,9 +1,8 @@
 # Casos de uso
 
 - Usuário faz buscas
-- Usuário busca detalhes 
-- Usuário faz pergunta
-- Usuário busca resumos
+- Usuário pede detalhes 
+- Usuário pede resumo
 
 ## Diagrama
 
