@@ -10,29 +10,27 @@
 08. Permitir o usuário conversar com a base de documentos.
 09. Criar rede de autores e coautores de publicações.
 10. Permite navegar pela rede de autores de forma dinâmica.
-11. Permitir o usuário executar comandos de terminal dentro da aplicação.
-12. O sistema permite acessar e modificar o arquivo de configurações
-13. A pesquisa deve ser feita de forma inteligente.
-14. A pesquisa deve ser feita da forma mais adequada e otimizada.
-15. O usuário inclui sua chave de *API* de LLM no sistema.
-16. Permite navegação na interface de resultados da busca.
-17. Permite navegação na interface de busca.
-18. Permite navegação na interface de *chat*.
-19. Permite alterar as preferências do usuário.
-20. Deve ter Menu com a lista de comandos disponíveis.
+11. O sistema permite acessar e modificar o arquivo de configurações
+12. A pesquisa deve ser feita de forma inteligente.
+13. A pesquisa deve ser feita da forma mais adequada e otimizada.
+14. O usuário inclui sua chave de *API* de LLM no sistema.
+15. Permite navegação na interface de resultados da busca.
+16. Permite navegação na interface de busca.
+17. Permite navegação na interface de *chat*.
+18. Permite alterar as preferências do usuário.
+19. Deve ter Menu com a lista de comandos disponíveis.
 
 ## Requisitos Não-Funcionais:
 01. Ter custo baixo nas chamadas de *API*.
 02. Aplicação deve ser interagida pelo terminal.
 03. O sistema deve ser intuítivo.
 04. O sistema deve apresentar uma interface *CLI (Command Line Interface)* elegante e moderna.
-05. O sistema deve armazenar o histórico de conversas e pesquisas na máquina do usuário.
-06. O sistema deve ter acesso a internet.
-07. O sistema deve ter a interface em português.
-08. O sistema deve funcionar em um Sistema Operacional Linux e Windows 11+
-09. O sistema deve ter uma versão compilada e de fácil instalação.
-10. O sistema deve possuir guardrails.
-11. Todo comando deve possuir uma documentação básica.
+05. O sistema deve ter acesso a internet.
+06. O sistema deve ter a interface em português.
+07. O sistema deve funcionar em um Sistema Operacional Linux e Windows 11+
+08. O sistema deve ter uma versão compilada e de fácil instalação.
+09. O sistema deve possuir guardrails.
+10. Todo comando deve possuir uma documentação básica.
 
 ## Regras de Negócio:
 01. A busca deve ser realizada apenas em fontes confiáveis.
