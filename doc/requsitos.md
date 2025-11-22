@@ -2,9 +2,7 @@
 ## Requisitos Funcionais:
 01. Permitir realizar buscas de artigos.
 02. Permitir realizar buscas de pesquisadores.
-03. Permitir buscar programas de graduação e pós-graduação.
-04. Permitir buscar editais de projetos.
-05. Informar descrições detalhadas de artigos, pesquisadores, editais, etc...
+03. Informar descrições detalhadas de artigos e pesquisadores.
 06. Cria resumos de cada item.
 07. Permitir o usuário de personalizar o prompt dos resumos.
 08. Permitir o usuário conversar com a base de documentos.

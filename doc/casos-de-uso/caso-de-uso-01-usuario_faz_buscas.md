@@ -1,11 +1,11 @@
 # Buscas
 
-Detalhamento do caso de uso de um usuário que realizará buscas de artigos, pesquisadores, editais e programas de graduação/pós-graduação utilizando linguagem natural na interface CLI.
+Detalhamento do caso de uso de um usuário que realizará buscas de artigos e pesquisadores utilizando linguagem natural na interface CLI.
 
 ## Caso de Uso: Usuário faz buscas
 
 **Ator primário**: Usuário <br>
-**Meta no contexto**: Permitir que o usuário realize buscas inteligentes de artigos, pesquisadores, editais e programas utilizando comandos simples e linguagem natural. <br>
+**Meta no contexto**: Permitir que o usuário realize buscas inteligentes de artigos e pesquisadores utilizando comandos simples e linguagem natural. <br>
 **Pré-condições**: O usuário deve ter conexão com a internet. E ter configurado sua chave de API de LLM. <br>
 **Pós-condições**: O resultado da busca é apresentado na saída do terminal que o usuário digitou o comando. <br>
 **Disparador**: O usuário utiliza o comando "**search** + comando + argumento". <br>
@@ -14,7 +14,7 @@ Detalhamento do caso de uso de um usuário que realizará buscas de artigos, pes
 
 1. Usuário inicia a aplicação digitando "**paper**" no terminal.
 2. Sistema apresenta a tela inicial com a interface CLI.
-3. Usuário digita o comando de busca usando linguagem natural (Exemplo: `search paper "machine learning"` para artigos, `search person "Emerson Ribeiro de Mello"` para pesquisadores, `search grant "FAPESC"` para editais, `**search program "PPGTIC"**` para programas).
+3. Usuário digita o comando de busca usando linguagem natural (Exemplo: `search paper "machine learning"` para artigos, `search person "Emerson Ribeiro de Mello"` para pesquisadores).
 4. Sistema exibe indicador de loading enquanto processa a busca.
 5. Sistema recupera as informações de fontes confiáveis e processa os dados de forma inteligente e otimizada.
 6. Sistema retorna até 5 resultados mais relevantes formatados.

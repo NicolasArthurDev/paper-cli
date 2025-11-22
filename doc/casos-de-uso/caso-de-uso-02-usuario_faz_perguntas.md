@@ -5,7 +5,7 @@ Detalhamento do caso de uso de um usuário que vai realizar perguntas sobre os i
 ## Caso de Uso: Usuário faz perguntas
 
 **Ator primário**: Usuário <br>
-**Meta no contexto**: Usuário tira dúvidas com agente de IA onde o assistente fornece detalhamento completo para a resposta a partir do item pesquisado pelo usuário (artigo, pesquisador, edital ou programa de graduação/pós-graduação).<br>
+**Meta no contexto**: Usuário tira dúvidas com agente de IA onde o assistente fornece detalhamento completo para a resposta a partir do item pesquisado pelo usuário (artigo ou pesquisador).<br>
 **Pré-condições**: Usuário deve ter configurado sua chave de API de LLM. O usuário deve ter encontrado o item pela busca no sistema. O sistema deve estar conectado à internet.<br>
 **Pós-condições**: O histórico de mensagens é armazenado na máquina do usuário. <br>
 **Disparador**: O usuário seleciona um item nos resultados da busca para realizar perguntas. <br>
@@ -13,7 +13,7 @@ Detalhamento do caso de uso de um usuário que vai realizar perguntas sobre os i
 ### Cenário:
 
 1. O usuário navega pelos resultados da busca utilizando a interface CLI.
-2. O usuário seleciona um item específico (artigo, pesquisador, edital ou programa).
+2. O usuário seleciona um item específico (artigo ou pesquisador).
 3. O sistema recupera as informações detalhadas do item de fontes confiáveis.
 4. O usuário seleciona a opção de fazer perguntas para o documento resgatado.
 5. O sistema disponibiliza a tela de conversa.

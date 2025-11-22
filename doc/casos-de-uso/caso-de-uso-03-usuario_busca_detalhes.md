@@ -5,14 +5,14 @@ Detalhamento do caso de uso de um usuário que vai buscar detalhes sobre os iten
 ## Caso de Uso: Buscar Detalhes de Item
 
 **Ator primário**: Usuário <br>
-**Meta no contexto**: Sistema fornece detalhamento completo de item pesquisado pelo usuário (artigo, pesquisador, edital ou programa de graduação/pós-graduação).<br>
+**Meta no contexto**: Sistema fornece detalhamento completo de item pesquisado pelo usuário (artigo ou pesquisador).<br>
 **Pré-condições**: Usuário deve ter configurado sua chave de API de LLM. O usuário deve ter encontrado o item pela busca no sistema. O sistema deve estar conectado à internet.<br>
 **Pós-condições**: O histórico de detalhes visualizados é armazenado na máquina do usuário. <br>
 **Disparador**: O usuário seleciona um item nos resultados da busca para ver mais detalhes. <br>
 
 ### Cenário: 
 1. O usuário navega pelos resultados da busca utilizando a interface CLI.
-2. O usuário seleciona um item específico (artigo, pesquisador, edital ou programa).
+2. O usuário seleciona um item específico (artigo ou pesquisador).
 3. O sistema recupera as informações detalhadas do item de fontes confiáveis.
 4. O sistema processa as informações e apresenta os detalhes de forma estruturada.
 5. O sistema exibe informações como: título completo, autores, resumo detalhado, ano de publicação, instituições, palavras-chave, etc.
