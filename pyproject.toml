@@ -1,0 +1,9 @@
+[project]
+name = "2025-2-esw1-projeto-final-paper-cli"
+version = "0.1.0"
+description = "Made by Nicolas and Renato"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.20.0",
+]
