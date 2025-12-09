@@ -1,10 +1,13 @@
 import typer
 from typing import Optional
+from paper.controllers.app_controller import AppController
+from paper.views.cli_view import CLIView
+
+view = CLIView()
 
 app = typer.Typer(
     name="paper",
     help="Paper CLI - Sistema de busca de papers e pesquisadores",
-    add_completion=False
 )
 
 # Subcomandos
@@ -14,15 +17,16 @@ def search(
     type: str = typer.Option("paper", help="Tipo: 'paper' ou 'person'")
 ):
     """Realiza busca de artigos ou pesquisadores"""
-    # Chama o controller
-    pass
+    AppController.search(query=query, type=type)
+    
 
 @app.command()
 def chat(
     question: Optional[str] = typer.Argument(None, help="Pergunta sobre documentos")
 ):
     """Inicia conversa com a base de documentos"""
-    pass
+    AppController.chat(question=question)
+
 
 @app.command()
 def config(
@@ -30,12 +34,17 @@ def config(
     prompt: Optional[str] = typer.Option(None, help="Prompt personalizado para resumos")
 ):
     """Configura preferências do usuário"""
-    pass
+    AppController.config(api_key=api_key, prompt=prompt)
+
 
 @app.command()
 def menu():
     """Exibe menu com comandos disponíveis"""
-    pass
+    AppController.menu()
+
+@app.command()
+def run():
+    view.display_welcome()
 
 if __name__ == "__main__":
     app()

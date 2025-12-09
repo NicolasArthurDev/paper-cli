@@ -14,3 +14,14 @@ Pesquisadores e estudantes.
 
 ## Motivação
 A motivação do projeto é para resolver uma dor muito comum de pesquisadores e estudantes nas suas pesquisas, passando por interfaces descentralizadas para buscar pesquisadores, artigos e programas de graduação e pós, com cada uma delas tendo um protocolo de busca diferente, exigindo muito tempo e dores de cabeça como abstracts que não refletem exatamente o tópico, a idéia é centralizando tudo e colocar em uma interface bem mais simples de linguagem natural além de dissecar bem as informações sobre.  
+
+## Como usar
+Para instalar, na pasta rair digite o seguinte comando: 
+```bash
+pip install -e .
+```
+
+Após isso, você pode digitar o comando abaixo para pedir ajuda:
+```bash
+paper --help
+```

@@ -7,3 +7,6 @@ requires-python = ">=3.10"
 dependencies = [
     "typer>=0.20.0",
 ]
+
+[project.scripts]
+paper = "paper.main:app"
