@@ -1,5 +1,5 @@
 from typing import List, Optional
-from paper.models.paper import Paper
+from src.models.paper import Paper
 import arxiv
 import nest_asyncio
 import typer

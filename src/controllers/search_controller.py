@@ -1,8 +1,8 @@
 
 from typing import List
-from paper.services.search_service import SearchService
-from paper.models.paper import Paper
-from paper.views.cli_view import CLIView
+from src.services.search_service import SearchService
+from src.models.paper import Paper
+from src.views.cli_view import CLIView
 import typer
 
 

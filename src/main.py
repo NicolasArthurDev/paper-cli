@@ -1,7 +1,7 @@
 import typer
 from typing import Optional
-from paper.controllers.app_controller import AppController
-from paper.views.cli_view import CLIView
+from src.controllers.app_controller import AppController
+from src.views.cli_view import CLIView
 
 view = CLIView()
 
