@@ -1,5 +1,6 @@
 from typing import List, Optional
 from src.models.paper import Paper
+from src.models.researcher import Researcher
 import arxiv
 import nest_asyncio
 import typer
@@ -62,3 +63,104 @@ class SearchService:
             typer.echo(f"Erro ao buscar no arXiv: {e}")
         
         return papers
+    
+    def search_researchers(self, query: str, max_results: int = 5) -> List[Researcher]:
+        """
+        Busca pesquisadores na internet usando múltiplas fontes.
+        
+        Args:
+            query: Termo de busca em linguagem natural (nome do pesquisador)
+            max_results: Número máximo de resultados (padrão: 5)
+        
+        Returns:
+            Lista de pesquisadores encontrados
+        """
+        researchers = []
+        
+        semanticscholar_results = self._search_semanticscholar(query, max_results)
+        researchers.extend(semanticscholar_results)
+        
+        return researchers[:max_results]
+    
+    def _search_semanticscholar(self, query: str, max_results: int) -> List[Researcher]:
+        """Busca pesquisadores no Semantic Scholar usando API REST"""
+        researchers = []
+        
+        try:
+            import requests
+            
+            BASE_URL = "https://api.semanticscholar.org/graph/v1"
+            
+            search_endpoint = f"{BASE_URL}/author/search"
+            search_params = {
+                "query": query,
+                "fields": "authorId,name",
+                "limit": max_results
+            }
+            
+            search_response = requests.get(search_endpoint, params=search_params, timeout=10)
+            
+            if search_response.status_code != 200:
+                typer.echo(f"Erro na busca: {search_response.status_code}", err=True)
+                return researchers
+            
+            authors_data = search_response.json().get("data", [])
+            
+            for author_data in authors_data:
+                try:
+                    author_id = author_data.get("authorId")
+                    if not author_id:
+                        researcher = Researcher(
+                            name=author_data.get("name", query),
+                            source='semanticscholar'
+                        )
+                        researchers.append(researcher)
+                        continue
+                    
+                    author_endpoint = f"{BASE_URL}/author/{author_id}"
+                    author_params = {
+                        "fields": "name,affiliations,hIndex,citationCount,paperCount,url,orcid"
+                    }
+                    
+                    author_response = requests.get(author_endpoint, params=author_params, timeout=10)
+                    
+                    if author_response.status_code == 200:
+                        author_details = author_response.json()
+                        
+                        affiliation = None
+                        if author_details.get("affiliations"):
+                            affiliation = author_details["affiliations"][0].get("name") if isinstance(author_details["affiliations"][0], dict) else str(author_details["affiliations"][0])
+                        
+                        researcher = Researcher(
+                            name=author_details.get("name", author_data.get("name", query)),
+                            affiliation=affiliation,
+                            h_index=author_details.get("hIndex"),
+                            citation_count=author_details.get("citationCount"),
+                            paper_count=author_details.get("paperCount"),
+                            url=author_details.get("url") or f"https://www.semanticscholar.org/author/{author_id}",
+                            orcid=author_details.get("orcid"),
+                            research_areas=None,
+                            source='semanticscholar'
+                        )
+                        researchers.append(researcher)
+                    else:
+                        researcher = Researcher(
+                            name=author_data.get("name", query),
+                            url=f"https://www.semanticscholar.org/author/{author_id}",
+                            source='semanticscholar'
+                        )
+                        researchers.append(researcher)
+                        
+                except Exception as e:
+                    researcher = Researcher(
+                        name=author_data.get("name", query) if isinstance(author_data, dict) else query,
+                        source='semanticscholar'
+                    )
+                    researchers.append(researcher)
+        
+        except ImportError:
+            typer.echo("Biblioteca requests não encontrada. Instale com: pip install requests", err=True)
+        except Exception as e:
+            typer.echo(f"Erro ao buscar no Semantic Scholar: {e}")
+        
+        return researchers

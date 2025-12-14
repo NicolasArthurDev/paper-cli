@@ -2,6 +2,7 @@
 from typing import List
 from src.services.search_service import SearchService
 from src.models.paper import Paper
+from src.models.researcher import Researcher
 from src.views.cli_view import CLIView
 import typer
 
@@ -60,7 +61,32 @@ class SearchController:
             typer.echo("Verifique sua conexão com a internet e tente novamente.")
             return []
     
-    def _search_researchers(self, query: str):
-        #TODO implementar
-        typer.echo("Busca de pesquisadores ainda não implementada.")
-        return []
+    def _search_researchers(self, query: str) -> List[Researcher]:
+        """Busca pesquisadores na internet"""
+        typer.echo(f"Buscando pesquisadores: {query}\n")
+        
+        try:
+            researchers = self.view.with_loading(self.search_service.search_researchers, query, 5)
+            
+            if not researchers:
+                typer.echo("Nenhum resultado encontrado. Tente novamente.")
+                return []
+            
+            typer.echo(f"========== Encontrados {len(researchers)} pesquisador(es) ==========\n")
+            for i, researcher in enumerate(researchers, 1):
+                typer.echo(f"{i}. {researcher}\n")
+                if researcher.citation_count is not None:
+                    typer.echo(f"Citações: {researcher.citation_count}")
+                if researcher.paper_count is not None:
+                    typer.echo(f"Publicações: {researcher.paper_count}")
+                if researcher.orcid:
+                    typer.echo(f"ORCID: {researcher.orcid}")
+                if researcher.url:
+                    typer.echo(f"URL: {researcher.url}\n")
+                typer.echo("=" * 50)
+            return researchers
+        
+        except Exception as e:
+            typer.echo(f"Erro ao realizar busca: {e}", err=True)
+            typer.echo("Verifique sua conexão com a internet e tente novamente.")
+            return []
