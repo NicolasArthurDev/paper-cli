@@ -42,9 +42,5 @@ def menu():
     """Exibe menu com comandos disponíveis"""
     AppController.menu()
 
-@app.command()
-def run():
-    view.display_welcome()
-
 if __name__ == "__main__":
     app()

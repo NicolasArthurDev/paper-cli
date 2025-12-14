@@ -4,7 +4,6 @@ echo "================================================================"
 
 cat <<'EOF'
 
-
  ███████████                                        
 ░░███░░░░░███                                       
  ░███    ░███  ██████   ████████   ██████  ████████ 
@@ -44,5 +43,7 @@ Projeto realizado por:
 - Nicolas Arthur Raulino Oliveira
 
 Paper instalado com sucesso!
-Para iniciar o Paper, use o comando: paper --help
+Se precisar de ajuda com o Paper, use o comando: paper --help
+
+Você pode iniciar o Paper pesquisando por exemplo: paper search "machine learning"  
 EOF
