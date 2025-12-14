@@ -18,10 +18,6 @@ A motivação do projeto é para resolver uma dor muito comum de pesquisadores e
 ## Como usar
 Para instalar, na pasta rair digite o seguinte comando: 
 ```bash
-pip install -e .
+chmod +x ./install-paper.sh && ./install-paper.sh
 ```
 
-Após isso, você pode digitar o comando abaixo para pedir ajuda:
-```bash
-paper --help
-```
