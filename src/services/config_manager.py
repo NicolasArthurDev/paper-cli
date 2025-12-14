@@ -1,9 +1,9 @@
 from pathlib import Path
-from typing import Dict
+
 
 class ConfigManager:
     config_path: Path
-    settings: Dict
+    settings: dict
 
     @property
     def config_path(self):
@@ -13,22 +13,20 @@ class ConfigManager:
     def settings(self):
         return self.settings
 
-
     @config_path.setter
     def config_path(self, path: str):
         config_path = Path(path)
 
         if not config_path:
             raise ValueError("Caminho inválido")
-        
+
         self.config_path = config_path
 
     @settings.setter
-    def settings(self, settings : Dict):
-
+    def settings(self, settings: dict):
         if not settings:
             raise ValueError("Configurações inválidas")
-        
+
         self.settings = settings
 
     def load_configs(self):
@@ -37,7 +35,7 @@ class ConfigManager:
 
     def get_setting(self, key: str) -> str:
         return self.settings[str]
-    
+
     def update_setting(self, key: str, value: str):
         # TODO: Implementar validação validação
         self.settings[key] = value
