@@ -1,8 +1,11 @@
 from dataclasses import dataclass
 
+from src.models.search_result import SearchResult
+from src.models.search_type import SearchType
+
 
 @dataclass
-class Paper:
+class Paper(SearchResult):
     """Modelo que representa um artigo científico"""
 
     title: str
@@ -14,6 +17,7 @@ class Paper:
     venue: str | None = None
     citation_count: int | None = None
     source: str | None = None
+    content: str | None = None
 
     def __str__(self) -> str:
         """Representação em string do artigo"""
@@ -25,3 +29,22 @@ class Paper:
         venue_str = f" - {self.venue}" if self.venue else ""
 
         return f"{self.title}\n{authors_str}{year_str}{venue_str}"
+
+    def get_type(self) -> SearchType:
+        """Retorna o tipo do resultado."""
+        return SearchType.PAPER
+
+    def get_title(self) -> str:
+        """Retorna o título do artigo."""
+        return self.title
+
+    def get_url(self) -> str | None:
+        """Retorna a URL do artigo."""
+        return self.url
+
+    def get_context_data(self) -> str:
+        return self.content or ""    
+    
+    def get_source(self) -> str | None:
+        """Retorna a fonte do artigo."""
+        return self.source
