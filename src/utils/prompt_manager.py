@@ -8,6 +8,7 @@ class PromptManager:
     """
     Gerencia prompts carregados de arquivo YAML com suporte a injeção de variáveis.
     """
+
     @property
     def data(self) -> dict[str, Any]:
         """Retorna os dados dos prompts."""
@@ -50,4 +51,3 @@ class PromptManager:
         if not isinstance(data, dict):
             raise ValueError(f"YAML inválido: {self.path}")
         return data
-

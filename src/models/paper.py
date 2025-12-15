@@ -43,8 +43,8 @@ class Paper(SearchResult):
         return self.url
 
     def get_context_data(self) -> str:
-        return self.content or ""    
-    
+        return self.content or ""
+
     def get_source(self) -> str | None:
         """Retorna a fonte do artigo."""
         return self.source

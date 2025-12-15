@@ -4,8 +4,7 @@ from src.models.search_type import SearchType
 
 
 class SearchResult(ABC):
-    """Classe base abstrata para resultados de busca.
-    """
+    """Classe base abstrata para resultados de busca."""
 
     @abstractmethod
     def get_type(self) -> SearchType:

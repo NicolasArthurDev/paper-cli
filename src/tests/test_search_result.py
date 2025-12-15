@@ -1,4 +1,3 @@
-
 from src.models import Paper, Researcher, SearchResult, SearchType
 
 

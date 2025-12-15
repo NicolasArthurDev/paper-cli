@@ -14,18 +14,13 @@ from utils.prompt_manager import PromptManager
 def temp_yaml_file():
     """Cria arquivo YAML temporário com dados de teste."""
     data = {
-        "saudacao": {
-            "system_prompt": "Hello {nome}!",
-            "task_prompt": "buzz"
-        },
+        "saudacao": {"system_prompt": "Hello {nome}!", "task_prompt": "buzz"},
         "analise": {
             "system_prompt": "{a} com {b}",
         },
-        "simples": {
-            "system_prompt": "prompt simples"
-        }
+        "simples": {"system_prompt": "prompt simples"},
     }
-    with NamedTemporaryFile(mode='w', suffix='.yaml', delete=False) as f:
+    with NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
         yaml.dump(data, f)
         path = Path(f.name)
     yield path
@@ -116,7 +111,7 @@ def test_as_dict_custom_field(temp_yaml_file):
 
 def test_invalid_yaml():
     """Testa erro com YAML não-dict."""
-    with NamedTemporaryFile(mode='w', suffix='.yaml', delete=False) as f:
+    with NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
         f.write("- item1\n- item2")
         path = Path(f.name)
 
@@ -137,7 +132,7 @@ def test_file_not_found():
 
 def test_empty_yaml():
     """Testa arquivo YAML vazio."""
-    with NamedTemporaryFile(mode='w', suffix='.yaml', delete=False) as f:
+    with NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
         f.write("")
         path = Path(f.name)
 

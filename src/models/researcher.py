@@ -18,7 +18,7 @@ class Researcher(SearchResult):
     research_areas: list[str] | None = None
     source: str | None = None
     details: str | None = None
-    
+
     def __str__(self) -> str:
         """Representação em string do pesquisador"""
         affiliation_str = f" - {self.affiliation}" if self.affiliation else ""
@@ -40,7 +40,7 @@ class Researcher(SearchResult):
 
     def get_context_data(self) -> str:
         return self.details or ""
-    
+
     def get_source(self) -> str | None:
         """Retorna a fonte do pesquisador."""
         return self.source
