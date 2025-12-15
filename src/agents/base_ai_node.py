@@ -9,6 +9,7 @@ from .update import Update
 
 S = TypeVar("S")
 
+
 class BaseAINode(BaseNode[S], ABC, Generic[S]):
     """
     Node base para nós que usam LLM.
