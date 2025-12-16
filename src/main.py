@@ -20,7 +20,6 @@ def search(
     """Realiza busca de artigos ou pesquisadores"""
     AppController.search(query=query, type=type)
 
-
 @app.command()
 def chat(question: str | None = typer.Argument(None, help="Pergunta sobre documentos")):
     """Inicia conversa com a base de documentos"""

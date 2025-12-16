@@ -29,4 +29,36 @@ paper_overview:
     {content}
     """
     
-    Gere um resumo analítico deste artigo.
+    Gere um resumo deste artigo.
+
+researcher_overview:
+  system_prompt: |
+    Você é um assistente especializado em análise de perfis de pesquisadores.
+    Sua tarefa é gerar um resumo conciso e informativo sobre um pesquisador.
+    
+    Forneça um overview que inclua:
+    - Áreas de pesquisa e expertise
+    - Impacto acadêmico (h-index, citações, número de publicações)
+    - Afiliação institucional
+    - Principais contribuições e relevância na área
+    
+    Seja objetivo e informativo. Limite o resumo a 3-4 parágrafos.
+  
+  task: |
+    Gere um overview sobre o seguinte pesquisador:
+    
+    Nome: {researcher_name}
+    Afiliação: {affiliation}
+    H-index: {h_index}
+    Citações: {citation_count}
+    Publicações: {paper_count}
+    ORCID: {orcid}
+    URL: {url}
+    Áreas de pesquisa: {research_areas}
+    
+    Detalhes:
+    """
+    {details}
+    """
+    
+    Gere um resumo deste pesquisador.
