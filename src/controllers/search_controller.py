@@ -63,20 +63,6 @@ class SearchController:
             if not papers:
                 typer.echo("Nenhum resultado encontrado. Tente novamente.")
                 return []
-
-            # typer.echo(f"========== Encontrados {len(papers)} artigo(s) ==========\n")
-            # for i, paper in enumerate(papers, 1):
-            #    typer.echo(f"{i}. {paper}\n")
-            #    if paper.abstract:
-            #        # limita o abstract a 200 caracteres
-            #        if len(paper.abstract) > 200:
-            #            abstract_preview = paper.abstract[:200] + "..."
-            #        else:
-            #            abstract_preview = paper.abstract
-            #        typer.echo(f"Resumo: {abstract_preview}\n")
-            #    if paper.url:
-            #        typer.echo(f"URL: {paper.url}\n")
-            #    typer.echo("=" * 50)
             return papers
 
         except Exception as e:
@@ -153,7 +139,6 @@ class SearchController:
         Returns:
             LLMService: Instância do serviço LLM inicializada
         """
-        # Check if configuration exists
         if not self.config_manager.exists_config():
             raise ValueError(
                 "Configuração não encontrada. Execute 'paper config' para "

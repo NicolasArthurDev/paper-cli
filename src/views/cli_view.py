@@ -40,13 +40,6 @@ class CLIView:
         )
         for i, paper in enumerate(results, 1):
             typer.secho(f"{i}. {paper}\n", bold=True)
-            if paper.abstract:
-                # limita o abstract a 300 caracteres
-                if len(paper.abstract) > 300:
-                    abstract_preview = paper.abstract[:300] + "..."
-                else:
-                    abstract_preview = paper.abstract
-                typer.echo(f"Resumo: {abstract_preview}\n")
             if paper.url:
                 typer.secho(f"URL: {paper.url}\n", bold=True)
             typer.secho(("=" * 77) + "\n", bold=True, fg=typer.colors.MAGENTA)
@@ -108,8 +101,8 @@ class CLIView:
         frames = [
             "| |",
             "/ /",
-            "==",
-            r"\ \ ",
+            "===",
+            r"\  ",
         ]
         frame_idx = 0
 

@@ -33,7 +33,7 @@ class AppController:
                         "O que você quer pesquisar? (paper/person)", default="paper"
                     )
                     new_query = typer.prompt(
-                        "Digite sua nova consulta", default="Attention Is All You Need"
+                        "Digite sua nova consulta"
                     )
                     AppController.search(query=new_query, type=new_type)
                     break
