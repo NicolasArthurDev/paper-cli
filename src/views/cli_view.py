@@ -43,11 +43,12 @@ class CLIView:
 
     @staticmethod
     def display_details(item: SearchResult):
-        typer.echo(f"Título: {item.get_title()}")
-        typer.echo(f"URL: {item.get_url()}")
-        typer.echo(f"Fonte: {item.get_source()}")
-        typer.echo("Detalhes:")
-        typer.echo(item.get_context_data())
+        typer.secho(f"\n===================== Detalhes do Documento ======================", bold=True, fg=typer.colors.MAGENTA)
+        typer.secho(f"\nTítulo: {item.get_title()}", bold=True)
+        typer.secho(f"\nURL: {item.get_url()}", bold=True, fg=typer.colors.BLUE, underline=True)
+        typer.secho(f"\n Resumo: {item.abstract} \n")
+        typer.secho(("=" * 77) + "\n", bold=True, fg=typer.colors.MAGENTA)
+        typer.secho(f"\nDigite outro comando: \n")
 
     # @staticmethod
     # display_network_graph(graph : AuthorGraph):

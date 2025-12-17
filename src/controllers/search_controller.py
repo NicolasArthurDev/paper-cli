@@ -100,3 +100,8 @@ class SearchController:
             typer.echo(f"Erro ao realizar busca: {e}", err=True)
             typer.echo("Verifique sua conexão com a internet e tente novamente.")
             return []
+        
+    def get_details(item: Paper | Researcher):
+        """Obtém detalhes adicionais sobre um artigo ou pesquisador"""
+        CLIView.display_details(item)
+        

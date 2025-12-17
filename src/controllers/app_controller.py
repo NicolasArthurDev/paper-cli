@@ -13,6 +13,25 @@ class AppController:
         resultado = SearchController.search(query=query, type=type)
         cli_view.display_results(resultado)
 
+        new_command = typer.prompt("""A partir destes resultados, você pode:
+- 'search' para nova busca
+- 'details' para ver mais detalhes de um item
+- 'chat' para conversar sobre os resultados \n\n> """).strip().lower()
+        
+        match new_command:
+            case "search":
+                new_type = typer.prompt("O que você quer pesquisar? (paper/person)", default="paper")
+                new_query = typer.prompt("Digite sua nova consulta", default="Machine Learning")
+                AppController.search(query=new_query, type=new_type)
+            case "details":
+                item_index = typer.prompt("Digite o número do item para ver detalhes", default="1", type=int)
+                item = resultado[item_index - 1]
+                SearchController.get_details(item=item)
+            case "chat":
+                AppController.chat(query=None)
+            case _:
+                typer.echo("Comando não reconhecido. Retornando ao menu principal.")
+
     @staticmethod
     def chat(query: str | None):
         """Inicia conversa com a base de documentos"""
@@ -33,8 +52,8 @@ class AppController:
 
             match command:
                 case "search":
-                    query = typer.prompt("Digite sua consulta", default="Machine Learning")
-                    type = typer.prompt("Tipo de busca (paper/person)", default="paper")
+                    type = typer.prompt("O que você quer pesquisar? (paper/person)", default="paper")
+                    query = typer.prompt("O que você deseja buscar?")
                     AppController.search(query=query, type=type)
                 case "chat":
                     question = typer.prompt("Digite sua pergunta")
