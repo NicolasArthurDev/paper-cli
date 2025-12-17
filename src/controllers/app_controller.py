@@ -1,4 +1,9 @@
+from src.views.cli_view import CLIView
 from .search_controller import SearchController
+from .config_manager import ConfigManager
+import typer
+
+cli_view = CLIView()
 
 
 class AppController:
@@ -13,11 +18,17 @@ class AppController:
         pass
 
     @staticmethod
-    def config(key: str | None, prompt: str | None):
+    def config():
         """Configura preferências do usuário"""
-        pass
-
+        ConfigManager().init_settings()
+        
     @staticmethod
     def menu():
         """Exibe menu com comandos disponíveis"""
         pass
+
+    @staticmethod
+    def run_interactive():
+        """Inicia aplicação interativa"""
+        cli_view.display_welcome()
+        

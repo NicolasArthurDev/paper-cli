@@ -25,14 +25,10 @@ def chat(question: str | None = typer.Argument(None, help="Pergunta sobre docume
     """Inicia conversa com a base de documentos"""
     AppController.chat(question=question)
 
-
 @app.command()
-def config(
-    api_key: str | None = typer.Option(None, help="Chave de API LLM"),
-    prompt: str | None = typer.Option(None, help="Prompt personalizado para resumos"),
-):
+def config():
     """Configura preferências do usuário"""
-    AppController.config(api_key=api_key, prompt=prompt)
+    AppController.config()
 
 
 @app.command()
@@ -40,6 +36,10 @@ def menu():
     """Exibe menu com comandos disponíveis"""
     AppController.menu()
 
+@app.command()
+def run():
+    """Inicia aplicação interativa"""
+    AppController.run_interactive()
 
 if __name__ == "__main__":
     app()
