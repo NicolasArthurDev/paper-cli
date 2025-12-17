@@ -1,7 +1,4 @@
-from enum import Enum
-
-
-class Chat():
+class Chat:
     """Representa um chat com mensagens."""
 
     queries: list[str]

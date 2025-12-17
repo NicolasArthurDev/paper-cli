@@ -7,15 +7,10 @@ from ..llm_model import LLMModel
 
 class GeminiModel(LLMModel):
     def __init__(
-        self,
-        model: str = "gemini-2.5-flash-lite",
-        temperature: float = 0.7,
-        **kwargs
+        self, model: str = "gemini-2.5-flash-lite", temperature: float = 0.7, **kwargs
     ):
         self._model = ChatGoogleGenerativeAI(
-            model=model,
-            temperature=temperature,
-            **kwargs
+            model=model, temperature=temperature, **kwargs
         )
 
     def get_model(self) -> BaseChatModel:

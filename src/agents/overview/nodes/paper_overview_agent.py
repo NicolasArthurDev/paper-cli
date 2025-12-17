@@ -17,7 +17,7 @@ class PaperOverviewAgent(BaseAINode[dict[str, Any]]):
         super().__init__(llm_service)
         self.prompt_manager = PromptManager(prompts_path)
 
-    # TODO: adptar para aceitar os prompts configurados do usuário caso existam
+    # TODO: adaptar para aceitar os prompts configurados do usuário caso existam
     def build_context(self, state: dict[str, Any]) -> list[BaseMessage]:
         """Constrói o contexto com informações do artigo."""
         search_result = state.get("search_result")
@@ -26,11 +26,7 @@ class PaperOverviewAgent(BaseAINode[dict[str, Any]]):
 
         system_prompt = self.prompt_manager.get("paper_overview", "system_prompt")
 
-        authors = (
-            ", ".join(search_result.authors)
-            if search_result.authors
-            else "N/A"
-        )
+        authors = ", ".join(search_result.authors) if search_result.authors else "N/A"
         task = self.prompt_manager.get(
             "paper_overview",
             "task",
@@ -51,9 +47,14 @@ class PaperOverviewAgent(BaseAINode[dict[str, Any]]):
         overview = raw.content if hasattr(raw, "content") else str(raw)
         return {"overview": overview}
 
+    def __call__(self, state: dict[str, Any]) -> Update:
+        """Executa o agente."""
+        messages = self.build_context(state)
+        response = self._invoke(messages)
+        return self.parse_output(response, state)
+
     async def execute(self, state: dict[str, Any]) -> Update:
         """Executa o agente de forma assíncrona."""
         messages = self.build_context(state)
         response = await self._ainvoke(messages)
         return self.parse_output(response, state)
-

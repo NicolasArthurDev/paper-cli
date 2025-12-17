@@ -8,23 +8,24 @@ class LLMFactory:
     _DEFAULTS = {
         "openai": "gpt-5.1",
         "gemini": "gemini-2.5-flash-lite",
-        "ollama": "gemma3"
+        "ollama": "gemma3",
     }
 
     @staticmethod
     def create_model(
-        provider: str,
-        model: str | None = None,
-        temperature: float = 0.7,
-        **kwargs: Any
+        provider: str, model: str | None = None, temperature: float = 0.7, **kwargs: Any
     ) -> LLMModel:
         provider = provider.lower()
-        model = model or LLMFactory._DEFAULTS.get(provider)
-        if not model:
+        if provider not in LLMFactory._DEFAULTS:
             raise ValueError(
                 f"Provider '{provider}' não suportado. "
                 f"Use: {', '.join(LLMFactory._DEFAULTS.keys())}"
             )
+        model = model or LLMFactory._DEFAULTS.get(provider)
+        assert model is not None, (
+            f"Modelo não especificado para o provider '{provider}'"
+        )
+
         if provider == "openai":
             return OpenAIModel(model=model, temperature=temperature, **kwargs)
 

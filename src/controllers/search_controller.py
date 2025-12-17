@@ -1,10 +1,17 @@
+import os
+from pathlib import Path
+
 import typer
 
+from src.agents.overview.states.state import OverviewState
+from src.agents.overview.workflow import OverviewWorkflow
+from src.controllers.config_manager import ConfigManager
 from src.models.paper import Paper
 from src.models.researcher import Researcher
+from src.models.search_result import SearchResult
+from src.services.llm import LLMService
 from src.services.search_service import SearchService
 from src.views.cli_view import CLIView
-
 
 
 class SearchController:
@@ -13,6 +20,14 @@ class SearchController:
     def __init__(self):
         self.search_service = SearchService()
         self.view = CLIView()
+        self.config_manager = ConfigManager()
+        try:
+            self.llm_service = self._initialize_llm_service()
+            self.overview_workflow = OverviewWorkflow(
+                self.llm_service, Path("src/agents/prompts.yml")
+            )
+        except ValueError as e:
+            raise ValueError(str(e))
 
     @staticmethod
     def search(query: str, type: str):
@@ -23,7 +38,10 @@ class SearchController:
             query: Termo de busca em linguagem natural
             type: Tipo de busca ('paper' para artigos, 'person' para pesquisadores)
         """
-        controller = SearchController()
+        try:
+            controller = SearchController()
+        except ValueError:
+            raise
 
         if type == "paper":
             return controller._search_papers(query)
@@ -46,8 +64,8 @@ class SearchController:
                 typer.echo("Nenhum resultado encontrado. Tente novamente.")
                 return []
 
-            #typer.echo(f"========== Encontrados {len(papers)} artigo(s) ==========\n")
-            #for i, paper in enumerate(papers, 1):
+            # typer.echo(f"========== Encontrados {len(papers)} artigo(s) ==========\n")
+            # for i, paper in enumerate(papers, 1):
             #    typer.echo(f"{i}. {paper}\n")
             #    if paper.abstract:
             #        # limita o abstract a 200 caracteres
@@ -100,8 +118,69 @@ class SearchController:
             typer.echo(f"Erro ao realizar busca: {e}", err=True)
             typer.echo("Verifique sua conexão com a internet e tente novamente.")
             return []
-        
+
+    @staticmethod
     def get_details(item: Paper | Researcher):
         """Obtém detalhes adicionais sobre um artigo ou pesquisador"""
-        CLIView.display_details(item)
-        
+        view = CLIView()
+        view.display_details(item)
+
+    def generate_summary(self, search_result: SearchResult) -> str:
+        """
+        Gera um resumo com IA para um artigo ou pesquisador.
+
+        Args:
+            search_result: Instância de Paper ou Researcher
+
+        Returns:
+            str: Texto do resumo gerado
+        """
+        if search_result is None:
+            raise ValueError("Search result não pode ser None")
+
+        if not search_result.get_context_data():
+            raise ValueError("Dados insuficientes para gerar resumo.")
+
+        state = OverviewState(search_result=search_result)
+        result = self.overview_workflow.run(state)
+        overview = result.get("overview", "")
+        return overview
+
+    def _initialize_llm_service(self) -> LLMService:
+        """
+        Inicializa o serviço LLM com configuração do ConfigManager.
+
+        Returns:
+            LLMService: Instância do serviço LLM inicializada
+        """
+        # Check if configuration exists
+        if not self.config_manager.exists_config():
+            raise ValueError(
+                "Configuração não encontrada. Execute 'paper config' para "
+                "configurar o provider e API key."
+            )
+
+        # TODO: separar em um método e encontrar solução para não setar
+        # variável de ambiente
+        try:
+            self.config_manager.load_configs()
+            provider = self.config_manager.get_provider()
+            api_key = self.config_manager.get_api_key()
+        except ValueError as e:
+            raise ValueError(str(e))
+        except Exception as e:
+            raise ValueError(
+                f"Erro ao carregar configuração: {str(e)}. Execute 'paper config' "
+                "para reconfigurar."
+            )
+
+        if provider.lower() == "openai":
+            os.environ["OPENAI_API_KEY"] = api_key
+        elif provider.lower() == "gemini":
+            os.environ["GOOGLE_API_KEY"] = api_key
+
+        return LLMService.from_provider(
+            provider_name=provider,
+            model=None,
+            temperature=0.7,
+        )

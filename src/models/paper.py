@@ -43,7 +43,34 @@ class Paper(SearchResult):
         return self.url
 
     def get_context_data(self) -> str:
-        return self.content or ""
+        """Retorna o conteúdo completo do artigo ou fallback para dados disponíveis."""
+        if self.content is not None:
+            return self.content
+        context_parts = []
+
+        if self.title:
+            context_parts.append(f"Title: {self.title}")
+
+        if self.authors:
+            authors_str = ", ".join(self.authors)
+            context_parts.append(f"Authors: {authors_str}")
+
+        if self.year:
+            context_parts.append(f"Year: {self.year}")
+
+        if self.venue:
+            context_parts.append(f"Venue: {self.venue}")
+
+        if self.abstract:
+            context_parts.append(f"Abstract: {self.abstract}")
+
+        if self.doi:
+            context_parts.append(f"DOI: {self.doi}")
+
+        if self.url:
+            context_parts.append(f"URL: {self.url}")
+
+        return "\n\n".join(context_parts) if context_parts else ""
 
     def get_source(self) -> str | None:
         """Retorna a fonte do artigo."""

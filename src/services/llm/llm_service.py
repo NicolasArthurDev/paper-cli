@@ -19,9 +19,7 @@ class LLMService:
         temperature: float = 0.7,
         **kwargs: Any,
     ) -> "LLMService":
-        llm_model = LLMFactory.create_model(
-            provider_name, model, temperature, **kwargs
-        )
+        llm_model = LLMFactory.create_model(provider_name, model, temperature, **kwargs)
         return cls(llm_model)
 
     def get_model(self) -> BaseChatModel:

@@ -7,11 +7,7 @@ from ..llm_model import LLMModel
 
 class OpenAIModel(LLMModel):
     def __init__(self, model: str = "gpt-5.1", temperature: float = 0.7, **kwargs):
-        self._model = ChatOpenAI(
-            model=model,
-            temperature=temperature,
-            **kwargs
-        )
+        self._model = ChatOpenAI(model=model, temperature=temperature, **kwargs)
 
     def get_model(self) -> BaseChatModel:
         return self._model

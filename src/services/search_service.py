@@ -33,7 +33,7 @@ class SearchService:
         return papers[:max_results]
 
     def _search_arxiv(self, query: str, max_results: int) -> list[Paper]:
-        """Busca artigos no arXiv"""
+        """Busca artigos no arXiv e baixa o conteúdo completo"""
         papers = []
 
         try:
@@ -45,6 +45,7 @@ class SearchService:
 
             for arxiv_result in search.results():
                 authors = [author.name for author in arxiv_result.authors]
+                content = self._download_and_extract_text(arxiv_result)
 
                 paper = Paper(
                     title=arxiv_result.title,
@@ -58,6 +59,7 @@ class SearchService:
                     venue="arXiv",
                     citation_count=None,
                     source="arxiv",
+                    content=content,
                 )
                 papers.append(paper)
 
@@ -65,6 +67,36 @@ class SearchService:
             typer.echo(f"Erro ao buscar no arXiv: {e}")
 
         return papers
+
+    def _download_and_extract_text(self, arxiv_result) -> str:
+        """Baixa o PDF do arXiv e extrai o texto completo"""
+        try:
+            import tempfile
+            from pathlib import Path
+
+            try:
+                import pypdf
+            except ImportError:
+                typer.echo("pypdf não instalado. Usando apenas abstract.", err=True)
+                return arxiv_result.summary or ""
+
+            with tempfile.TemporaryDirectory() as temp_dir:
+                pdf_path = Path(temp_dir) / "paper.pdf"
+
+                arxiv_result.download_pdf(dirpath=temp_dir, filename="paper.pdf")
+
+                text_parts = []
+                with open(pdf_path, "rb") as pdf_file:
+                    pdf_reader = pypdf.PdfReader(pdf_file)
+                    for page in pdf_reader.pages:
+                        text_parts.append(page.extract_text())
+
+                full_text = "\n\n".join(text_parts)
+                return full_text if full_text.strip() else arxiv_result.summary or ""
+
+        except Exception as e:
+            typer.echo(f"Erro ao baixar PDF: {e}. Usando abstract.", err=True)
+            return arxiv_result.summary or ""
 
     def search_researchers(self, query: str, max_results: int = 5) -> list[Researcher]:
         """

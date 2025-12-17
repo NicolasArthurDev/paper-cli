@@ -52,6 +52,12 @@ class ResearcherOverviewAgent(BaseAINode[dict[str, Any]]):
         overview = raw.content if hasattr(raw, "content") else str(raw)
         return {"overview": overview}
 
+    def __call__(self, state: dict[str, Any]) -> Update:
+        """Executa o agente."""
+        messages = self.build_context(state)
+        response = self._invoke(messages)
+        return self.parse_output(response, state)
+
     async def execute(self, state: dict[str, Any]) -> Update:
         """Executa o agente de forma assíncrona."""
         messages = self.build_context(state)
