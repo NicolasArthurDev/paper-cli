@@ -11,30 +11,30 @@ app = typer.Typer(
 )
 
 
-# Subcomandos
-@app.command()
-def search(
-    query: str = typer.Argument(..., help="Consulta em linguagem natural"),
-    type: str = typer.Option("paper", help="Tipo: 'paper' ou 'person'"),
-):
-    """Realiza busca de artigos ou pesquisadores"""
-    AppController.search(query=query, type=type)
-
-@app.command()
-def chat(question: str | None = typer.Argument(None, help="Pergunta sobre documentos")):
-    """Inicia conversa com a base de documentos"""
-    AppController.chat(question=question)
-
-@app.command()
-def config():
-    """Configura preferências do usuário"""
-    AppController.config()
-
-
-@app.command()
-def menu():
-    """Exibe menu com comandos disponíveis"""
-    AppController.menu()
+# # Subcomandos
+# @app.command()
+# def search(
+#     query: str = typer.Argument(..., help="Consulta em linguagem natural"),
+#     type: str = typer.Option("paper", help="Tipo: 'paper' ou 'person'"),
+# ):
+#     """Realiza busca de artigos ou pesquisadores"""
+#     AppController.search(query=query, type=type)
+# 
+# @app.command()
+# def chat(question: str | None = typer.Argument(None, help="Pergunta sobre documentos")):
+#     """Inicia conversa com a base de documentos"""
+#     AppController.chat(question=question)
+# 
+# @app.command()
+# def config():
+#     """Configura preferências do usuário"""
+#     AppController.config()
+# 
+# 
+# @app.command()
+# def menu():
+#     """Exibe menu com comandos disponíveis"""
+#     AppController.menu()
 
 @app.command()
 def run():

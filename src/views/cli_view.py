@@ -7,6 +7,7 @@ from rich.console import Console
 from rich.panel import Panel
 from src.models.chat import Chat
 from src.models.search_result import SearchResult
+
 console = Console()
 
 
@@ -24,8 +25,21 @@ class CLIView:
 
     @staticmethod
     def display_results(results) -> List[SearchResult]:
-        for result in results:
-            typer.echo(str(result))
+
+        typer.secho(f"\n===================== Encontrados {len(results)} artigo(s) ======================\n", bold=True, fg=typer.colors.MAGENTA)
+        for i, paper in enumerate(results, 1):
+            typer.secho(f"{i}. {paper}\n", bold=True)
+            if paper.abstract:
+                # limita o abstract a 300 caracteres
+                if len(paper.abstract) > 300:
+                    abstract_preview = paper.abstract[:300] + "..."
+                else:
+                    abstract_preview = paper.abstract
+                typer.echo(f"Resumo: {abstract_preview}\n")
+            if paper.url:
+                typer.secho(f"URL: {paper.url}\n", bold=True)
+            typer.secho(("=" * 77) + "\n", bold=True, fg=typer.colors.MAGENTA)
+
 
     @staticmethod
     def display_details(item: SearchResult):

@@ -6,6 +6,7 @@ from src.services.search_service import SearchService
 from src.views.cli_view import CLIView
 
 
+
 class SearchController:
     """Controller responsável por coordenar buscas de artigos e pesquisadores"""
 
@@ -45,19 +46,19 @@ class SearchController:
                 typer.echo("Nenhum resultado encontrado. Tente novamente.")
                 return []
 
-            typer.echo(f"========== Encontrados {len(papers)} artigo(s) ==========\n")
-            for i, paper in enumerate(papers, 1):
-                typer.echo(f"{i}. {paper}\n")
-                if paper.abstract:
-                    # limita o abstract a 200 caracteres
-                    if len(paper.abstract) > 200:
-                        abstract_preview = paper.abstract[:200] + "..."
-                    else:
-                        abstract_preview = paper.abstract
-                    typer.echo(f"Resumo: {abstract_preview}\n")
-                if paper.url:
-                    typer.echo(f"URL: {paper.url}\n")
-                typer.echo("=" * 50)
+            #typer.echo(f"========== Encontrados {len(papers)} artigo(s) ==========\n")
+            #for i, paper in enumerate(papers, 1):
+            #    typer.echo(f"{i}. {paper}\n")
+            #    if paper.abstract:
+            #        # limita o abstract a 200 caracteres
+            #        if len(paper.abstract) > 200:
+            #            abstract_preview = paper.abstract[:200] + "..."
+            #        else:
+            #            abstract_preview = paper.abstract
+            #        typer.echo(f"Resumo: {abstract_preview}\n")
+            #    if paper.url:
+            #        typer.echo(f"URL: {paper.url}\n")
+            #    typer.echo("=" * 50)
             return papers
 
         except Exception as e:

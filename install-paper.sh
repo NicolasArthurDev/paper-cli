@@ -45,5 +45,5 @@ Projeto realizado por:
 Paper instalado com sucesso!
 Se precisar de ajuda com o Paper, use o comando: paper --help
 
-Você pode iniciar o Paper pesquisando por exemplo: paper search "machine learning"  
+Você pode iniciar o Paper usando o comando: paper run  
 EOF
