@@ -128,7 +128,7 @@ class AppController:
                     AppController.config()
                 case "help":
                     typer.echo(
-                        "Comandos disponíveis: search, summary, chat, config, "
+                        "Comandos disponíveis: search, summary, chat, clear, config, "
                         "help, exit"
                     )
                 case "exit" | "quit" | "sair":
