@@ -1,12 +1,45 @@
 # Testes do Paper CLI
 
-Este documento apresenta um resumo dos testes implementados no projeto, como foram conduzidos e os principais problemas encontrados durante o desenvolvimento.
+Este documento apresenta um resumo dos testes implementados no projeto.
+
+### Resultado direto do coverage
+
+Relatório gerado via `coverage report` (omitindo `src/tests/*`, `src/agents/*` e `__init__.py`):
+
+```bash
+coverage report --omit='src/tests/*,src/agents/*,__init__.py'
+```
+
+```text
+Name                                      Stmts   Miss  Cover
+-------------------------------------------------------------
+src/controllers/app_controller.py            83     83     0%
+src/controllers/config_manager.py           109      8    93%
+src/controllers/search_controller.py        100     12    88%
+src/main.py                                  10     10     0%
+src/models/chat.py                            5      1    80%
+src/models/paper.py                          50     12    76%
+src/models/researcher.py                     29      2    93%
+src/models/search_result.py                  18      5    72%
+src/models/search_type.py                     4      0   100%
+src/services/llm/llm_factory.py              19      1    95%
+src/services/llm/llm_model.py                19      7    63%
+src/services/llm/llm_service.py              22      2    91%
+src/services/llm/models/gemini_model.py      19      9    53%
+src/services/llm/models/ollama_model.py      19      9    53%
+src/services/llm/models/openai_model.py      19      9    53%
+src/services/search_service.py              100     86    14%
+src/utils/prompt_manager.py                  35      0   100%
+src/views/cli_view.py                        74     52    30%
+-------------------------------------------------------------
+TOTAL                                       734    308    58%
+```
 
 ## Sumário dos Testes Existentes
 
 ### O que está coberto
 
-Atualmente, o projeto possui **83 testes automatizados** distribuídos em 6 arquivos de teste:
+Atualmente, o projeto possui **83 testes unitários**:
 
 1. **test_config_manager.py** (26 testes)
    - Testes completos do gerenciador de configurações
@@ -53,8 +86,6 @@ Atualmente, o projeto possui **83 testes automatizados** distribuídos em 6 arqu
 
 ### O que ainda não foi testado
 
-Embora os testes cobrem partes importantes do sistema, ainda existem áreas que precisam de cobertura:
-
 - **search_service.py**: O serviço que faz as buscas reais no arXiv não possui testes unitários. Isso inclui:
   - Busca de papers no arXiv
   - Download e extração de texto de PDFs
@@ -83,37 +114,3 @@ Embora os testes cobrem partes importantes do sistema, ainda existem áreas que 
 - **models/chat.py**: Modelo de chat não possui testes específicos
 
 - **Testes de integração**: Não existem testes que validem o fluxo completo do sistema, desde o comando do usuário até a apresentação dos resultados
-
-## Como os Testes Foram Conduzidos
-
-Todos os testes são **automatizados** usando o framework **pytest**. A execução é simples:
-
-```bash
-pytest
-```
-
-ou usando o gerenciador de tarefas do projeto:
-
-```bash
-poe test
-```
-
-## Principais Problemas Encontrados e Soluções
-
-### Problema: Mocking de classes complexas do LangChain
-
-**Problema**: As classes do LangChain (como `ChatOpenAI`, `ChatGoogleGenerativeAI`) são complexas e difíceis de mockar corretamente, causando erros sutis nos testes.
-
-**Solução**: Em vez de mockar as classes internas, mockamos a importação no ponto de uso (`@patch("src.services.llm.models.openai_model.ChatOpenAI")`). Isso permite que os testes verifiquem se as classes corretas são instanciadas com os parâmetros corretos, sem precisar mockar toda a hierarquia do LangChain.
-
-### Problema: Testes assíncronos
-
-**Problema**: O LLMService possui métodos assíncronos que precisavam ser testados, mas a configuração inicial do pytest não suportava testes assíncronos.
-
-**Solução**: Adicionamos a marca `@pytest.mark.anyio` nos testes assíncronos e garantimos que o pytest-anyio (ou suporte nativo do pytest) está disponível. Isso permite testar corretamente os métodos `ainvoke` sem necessidade de loops de eventos manuais.
-
-### Problema: Testes dependendo de ordem de execução
-
-**Problema**: Alguns testes falhavam quando executados em conjunto, mas funcionavam isoladamente, indicando dependências implícitas entre testes.
-
-**Solução**: Garantimos que cada teste é independente usando fixtures apropriadas e evitando estado compartilhado. Cada teste que precisa de um `ConfigManager` cria sua própria instância mockada, não dependendo de configurações globais ou estado de outros testes.
